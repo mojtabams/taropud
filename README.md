@@ -1,36 +1,42 @@
-# taropud
+# TaroPud
 
-A minimal next app with Prisma 8 and Prisma Composer.
+A free-form reading of fate's warp and weft: a multilingual tarot web app.
 
-## Run locally
+> Status: early development. See the [roadmap](docs/roadmap.md).
 
-```bash
-npm run dev:composer
+## What it will be
+
+- **Card dictionary**: all 78 cards with upright and reversed meanings, in several languages.
+- **Readings**: draw a card and get an interpretation that depends on its orientation and position.
+- **Interpretation of your own cards**: you pick the cards, we interpret them.
+- **User area**: reading history, a daily card, and more later.
+
+## Tech stack
+
+- Next.js 16, React 19, TypeScript
+- Prisma 8 (release candidate) with PostgreSQL
+- Planned: next-intl, Tailwind CSS, Zod, Vitest
+
+## Development
+
+Direct mode needs a `DATABASE_URL` environment variable pointing to a PostgreSQL database:
+
+```
+npm install
+npm run dev
 ```
 
-This builds the app and starts it with Composer. PostgreSQL projects get a local Prisma Postgres database and apply the committed migrations automatically.
+After changing the data contract (`src/prisma/contract.prisma`), run:
 
-## Deploy
-
-```bash
-npm run deploy
 ```
-
-The deploy script builds the framework output, provisions Prisma Postgres when selected, applies migrations, and deploys the app to Prisma Compute.
-
-The starter users are inserted idempotently from `src/prisma/seed.ts` on the first database query through the Composer service binding.
-
-
-## Prisma
-
-- Contract: `src/prisma/contract.prisma`
-- Prisma and Composer config: `prisma.config.ts`
-- Composer app: `module.ts` and `service.ts`
-
-After changing the contract, run:
-
-```bash
 npm run contract:emit
 ```
 
-To use the framework's development server directly, run `npm run dev`. This direct mode requires `DATABASE_URL`.
+## Docs
+
+- [Roadmap](docs/roadmap.md)
+- [Architecture decisions](docs/decisions.md)
+
+## License
+
+All rights reserved for now. A license will be chosen later.
