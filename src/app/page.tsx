@@ -1,7 +1,6 @@
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-
   const { listUsers } = await import("../prisma/users");
   const formatter = new Intl.DateTimeFormat("en", {
     dateStyle: "medium",
@@ -19,8 +18,8 @@ export default async function Home() {
 
         <h1>Users from your database, loaded on the server.</h1>
         <p className="lede">
-          This page reads from <code>src/app/page.tsx</code> using the Prisma 8 helper in{" "}
-          <code>src/prisma/users.ts</code>.
+          This page reads from <code>src/app/page.tsx</code> using the Prisma 8
+          helper in <code>src/prisma/users.ts</code>.
         </p>
       </div>
 
@@ -32,8 +31,9 @@ export default async function Home() {
 
         {!users ? (
           <p className="empty">
-            Could not query users. Check the server log for the error. If the schema isn't
-            applied yet, run <code>contract:emit</code> and apply it, then refresh.
+            Could not query users. Check the server log for the error. If the
+            schema isnt applied yet, run <code>contract:emit</code> and apply
+            it, then refresh.
           </p>
         ) : users.length === 0 ? (
           <p className="empty">No users found.</p>
@@ -57,7 +57,6 @@ export default async function Home() {
           </ul>
         )}
       </section>
-
     </main>
   );
 }

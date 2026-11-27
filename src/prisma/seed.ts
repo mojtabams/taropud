@@ -4,6 +4,9 @@ const users = [
   { email: "alice@prisma.io", username: "alice", name: "Alice" },
   { email: "bob@prisma.io", username: "bob", name: "Bob" },
   { email: "carol@prisma.io", username: "carol", name: "Carol" },
+  { email: "moj@prisma.io", username: "moj", name: "Moj" },
+  { email: "m@m.io", username: "m", name: "M" },
+  { email: "m11@m11.io", username: "m11", name: "M11" },
 ];
 
 let pendingSeed: Promise<void> | undefined;
