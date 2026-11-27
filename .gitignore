@@ -82,3 +82,12 @@ Thumbs.db
 *.pem
 .vercel
 .turbo
+
+#   .agents/
+#   .claude/
+#   .cursor/
+#   .devin/
+.agents/
+.claude/
+.cursor/
+.devin/
