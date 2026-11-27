@@ -13,4 +13,4 @@ Short notes: what we chose and why. Add a new entry when a decision changes.
 9. **Interpretation in four layers:** static card text, position meaning, combination rules, narration. Combinations are composed from small pieces, never written by hand per combination.
 10. **AI comes later,** in its own module behind the same interpretation interface (source: AI).
 11. **Repository language is English;** license undecided (all rights reserved).
-12. **Open:** the template added Prisma Composer, Alchemy (beta) and deploy scripts we did not ask for. To be reviewed after reading their config.
+12. **Prisma Composer is deploy tooling, not used in development.** The template added Prisma Composer, Alchemy (beta) and deploy scripts. `npm run dev:composer` is not supported on Windows yet (`DEV.PLATFORM_UNSUPPORTED`), so we develop with `npm run dev` against our own PostgreSQL. The Composer files (`module.ts`, `service.ts`, `src/prisma/composer.ts`, the `composer` block in `prisma.config.ts`) stay untouched for now. Revisit when choosing hosting; removal goes in its own commit.
