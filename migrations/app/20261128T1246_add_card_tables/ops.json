@@ -1,0 +1,344 @@
+[
+  {
+    "id": "table.card",
+    "label": "Create table \"card\"",
+    "summary": "Creates table \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"card\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"card\"",
+        "sql": "CREATE TABLE \"public\".\"card\" (\n  \"arcana\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"number\" int4 NOT NULL,\n  \"slug\" text NOT NULL,\n  \"sortOrder\" int4 NOT NULL,\n  \"suit\" text,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"card_arcana_check_6c409c3a\" CHECK (\"arcana\" IN ('major', 'minor')),\n  CONSTRAINT \"card_suit_check_2848981f\" CHECK (\"suit\" IN ('wands', 'cups', 'swords', 'pentacles'))\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"card\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"card\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"card\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.card_translation",
+    "label": "Create table \"card_translation\"",
+    "summary": "Creates table \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"card_translation\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"card_translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"card_translation\"",
+        "sql": "CREATE TABLE \"public\".\"card_translation\" (\n  \"cardId\" int4 NOT NULL,\n  \"careerMeaning\" text,\n  \"id\" SERIAL NOT NULL,\n  \"locale\" character varying(16) NOT NULL,\n  \"loveMeaning\" text,\n  \"name\" text NOT NULL,\n  \"reversedMeaning\" text NOT NULL,\n  \"uprightMeaning\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"card_translation\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"card_translation\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"card_translation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.card.card_slug_key",
+    "label": "Add unique constraint on \"card\" (slug)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "card_slug_key",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_slug_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_slug_key",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_slug_key\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"card_slug_key\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_slug_key\" UNIQUE (\"slug\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"card_slug_key\" exists on (slug)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "card_slug_key",
+          "public",
+          "\"public\".\"card\"",
+          "u",
+          "[\"slug\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.card.card_sortOrder_key",
+    "label": "Add unique constraint on \"card\" (sortOrder)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "card_sortOrder_key",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_sortOrder_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_sortOrder_key",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_sortOrder_key\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"card_sortOrder_key\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_sortOrder_key\" UNIQUE (\"sortOrder\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"card_sortOrder_key\" exists on (sortOrder)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "card_sortOrder_key",
+          "public",
+          "\"public\".\"card\"",
+          "u",
+          "[\"sortOrder\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.card_translation.card_translation_cardId_locale_key",
+    "label": "Add unique constraint on \"card_translation\" (cardId, locale)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "card_translation_cardId_locale_key",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_translation_cardId_locale_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_translation_cardId_locale_key",
+          "public",
+          "\"public\".\"card_translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_translation_cardId_locale_key\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"card_translation_cardId_locale_key\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD CONSTRAINT \"card_translation_cardId_locale_key\" UNIQUE (\"cardId\", \"locale\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"card_translation_cardId_locale_key\" exists on (cardId, locale)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "card_translation_cardId_locale_key",
+          "public",
+          "\"public\".\"card_translation\"",
+          "u",
+          "[\"cardId\",\"locale\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.card_translation.card_translation_cardId_idx_c511c1e1",
+    "label": "Create index \"card_translation_cardId_idx_c511c1e1\" on \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "card_translation_cardId_idx_c511c1e1",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"card_translation_cardId_idx_c511c1e1\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"card_translation_cardId_idx_c511c1e1\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"card_translation_cardId_idx_c511c1e1\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"card_translation_cardId_idx_c511c1e1\"",
+        "sql": "CREATE INDEX \"card_translation_cardId_idx_c511c1e1\" ON \"public\".\"card_translation\" (\"cardId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"card_translation_cardId_idx_c511c1e1\" exists on \"card_translation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"card_translation_cardId_idx_c511c1e1\"",
+          "i",
+          "I",
+          "\"public\".\"card_translation\"",
+          "btree",
+          "[\"cardId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.card_translation.card_translation_cardId_fkey",
+    "label": "Add foreign key \"card_translation_cardId_fkey\" on \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "card_translation_cardId_fkey",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"card_translation_cardId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_translation_cardId_fkey",
+          "public",
+          "\"public\".\"card_translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"card_translation_cardId_fkey\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"card_translation_cardId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\"\nADD CONSTRAINT \"card_translation_cardId_fkey\"\nFOREIGN KEY (\"cardId\")\nREFERENCES \"public\".\"card\" (\"id\")\nON DELETE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"card_translation_cardId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "card_translation_cardId_fkey",
+          "public",
+          "\"public\".\"card_translation\"",
+          "f",
+          "[\"cardId\"]",
+          "\"public\".\"card\"",
+          "[\"id\"]",
+          "c",
+          "a"
+        ]
+      }
+    ]
+  }
+]
