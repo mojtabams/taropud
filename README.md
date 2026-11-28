@@ -68,6 +68,16 @@ See [docs/migrations.md](docs/migrations.md) if something goes wrong.
 2. Add `messages/<locale>.json` with the same keys as `en.json`.
 3. If it is written right to left, add it to `src/i18n/direction.ts`.
 
+## Seeding the card data
+
+After the migrations are applied:
+
+```
+npm run seed:cards
+```
+
+It reads `data/tarotoo/cards.json` and adds the 78 cards with their English translation. It is safe to run again: it only adds what is missing.
+
 ## Docs
 
 - [Roadmap](docs/roadmap.md)
