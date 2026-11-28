@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'7bf7dc45871f6fbd6b0b95e96075a7bb4e778521153d91b12dcd93a6b6404fab'>;
+  StorageHashBase<'c2a1e81a014da98eb6e994dad47826e302f32937922cd17ec97ccfaaa5feb5dc'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -274,9 +274,21 @@ type FieldTypeOverrides = {
     readonly models: {
       readonly Card: {
         readonly arcana: { readonly output: 'major' | 'minor'; readonly input: 'major' | 'minor' };
+        readonly element: {
+          readonly output: 'fire' | 'water' | 'air' | 'earth';
+          readonly input: 'fire' | 'water' | 'air' | 'earth';
+        };
         readonly suit: {
           readonly output: 'wands' | 'cups' | 'swords' | 'pentacles';
           readonly input: 'wands' | 'cups' | 'swords' | 'pentacles';
+        };
+        readonly yesNo: {
+          readonly output: 'yes' | 'no' | 'maybe';
+          readonly input: 'yes' | 'no' | 'maybe';
+        };
+        readonly yesNoReversed: {
+          readonly output: 'yes' | 'no' | 'maybe';
+          readonly input: 'yes' | 'no' | 'maybe';
         };
       };
     };
@@ -302,9 +314,21 @@ type ColumnTypeOverrides = {
   readonly public: {
     readonly card: {
       readonly arcana: { readonly output: 'major' | 'minor'; readonly input: 'major' | 'minor' };
+      readonly element: {
+        readonly output: 'fire' | 'water' | 'air' | 'earth';
+        readonly input: 'fire' | 'water' | 'air' | 'earth';
+      };
       readonly suit: {
         readonly output: 'wands' | 'cups' | 'swords' | 'pentacles';
         readonly input: 'wands' | 'cups' | 'swords' | 'pentacles';
+      };
+      readonly yesNo: {
+        readonly output: 'yes' | 'no' | 'maybe';
+        readonly input: 'yes' | 'no' | 'maybe';
+      };
+      readonly yesNoReversed: {
+        readonly output: 'yes' | 'no' | 'maybe';
+        readonly input: 'yes' | 'no' | 'maybe';
       };
     };
   };

@@ -111,6 +111,12 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Element",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "id": {
@@ -166,6 +172,12 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "YesNo",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "yesNoReversed": {
@@ -173,6 +185,12 @@
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "YesNo",
+                  "namespaceId": "public",
+                  "plane": "domain"
                 }
               },
               "zodiacSigns": {
@@ -437,9 +455,24 @@
                   "prefix": "card_arcana_check"
                 },
                 {
+                  "expression": "\"element\" IN ('fire', 'water', 'air', 'earth')",
+                  "name": "card_element_check_f5bc77bd",
+                  "prefix": "card_element_check"
+                },
+                {
                   "expression": "\"suit\" IN ('wands', 'cups', 'swords', 'pentacles')",
                   "name": "card_suit_check_2848981f",
                   "prefix": "card_suit_check"
+                },
+                {
+                  "expression": "\"yesNoReversed\" IN ('yes', 'no', 'maybe')",
+                  "name": "card_yesNoReversed_check_51cd3737",
+                  "prefix": "card_yesNoReversed_check"
+                },
+                {
+                  "expression": "\"yesNo\" IN ('yes', 'no', 'maybe')",
+                  "name": "card_yesNo_check_562c67d0",
+                  "prefix": "card_yesNo_check"
                 },
                 {
                   "expression": "array_position(\"zodiacSigns\", NULL) IS NULL",
@@ -462,7 +495,13 @@
                 "element": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Element",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "id": {
                   "codecId": "pg/int4@1",
@@ -507,12 +546,24 @@
                 "yesNo": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "YesNo",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "yesNoReversed": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "YesNo",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
                 },
                 "zodiacSigns": {
                   "codecId": "pg/text@1",
@@ -728,7 +779,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "7bf7dc45871f6fbd6b0b95e96075a7bb4e778521153d91b12dcd93a6b6404fab"
+    "storageHash": "c2a1e81a014da98eb6e994dad47826e302f32937922cd17ec97ccfaaa5feb5dc"
   },
   "capabilities": {
     "postgres": {

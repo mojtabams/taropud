@@ -1,0 +1,143 @@
+[
+  {
+    "id": "checkConstraint.card.card_element_check_f5bc77bd",
+    "label": "Add check constraint \"card_element_check_f5bc77bd\" on \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_element_check_f5bc77bd",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_element_check_f5bc77bd\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_element_check_f5bc77bd",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_element_check_f5bc77bd\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_element_check_f5bc77bd\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_element_check_f5bc77bd\" CHECK (\"element\" IN ('fire', 'water', 'air', 'earth'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_element_check_f5bc77bd\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_element_check_f5bc77bd",
+          "public",
+          "\"public\".\"card\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.card.card_yesNoReversed_check_51cd3737",
+    "label": "Add check constraint \"card_yesNoReversed_check_51cd3737\" on \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_yesNoReversed_check_51cd3737",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_yesNoReversed_check_51cd3737\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_yesNoReversed_check_51cd3737",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_yesNoReversed_check_51cd3737\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_yesNoReversed_check_51cd3737\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_yesNoReversed_check_51cd3737\" CHECK (\"yesNoReversed\" IN ('yes', 'no', 'maybe'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_yesNoReversed_check_51cd3737\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_yesNoReversed_check_51cd3737",
+          "public",
+          "\"public\".\"card\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.card.card_yesNo_check_562c67d0",
+    "label": "Add check constraint \"card_yesNo_check_562c67d0\" on \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_yesNo_check_562c67d0",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_yesNo_check_562c67d0\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_yesNo_check_562c67d0",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_yesNo_check_562c67d0\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_yesNo_check_562c67d0\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_yesNo_check_562c67d0\" CHECK (\"yesNo\" IN ('yes', 'no', 'maybe'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_yesNo_check_562c67d0\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_yesNo_check_562c67d0",
+          "public",
+          "\"public\".\"card\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]
