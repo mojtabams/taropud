@@ -18,3 +18,4 @@ Short notes: what we chose and why. Add a new entry when a decision changes.
 14. **Missing translation falls back to English.** If a card has no row for the requested locale, show the English one instead of an error.
 15. **IDs.** Reference data (card, spread) uses auto-increment integers. User-generated data (user, reading) will use UUIDs so shared reading links cannot be guessed.
 16. **Commits.** Conventional Commits, one purpose per commit, explicit paths in `git add`. Never commit `.env`.
+17. **Tailwind CSS 4 with logical utilities.** Use `ms-`, `ps-`, `border-s`, `text-start` instead of left/right classes, so one layout works in both left-to-right and right-to-left languages. Versions pinned.

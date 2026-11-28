@@ -11,9 +11,12 @@ export default async function HomePage({
   const t = await getTranslations("Home");
 
   return (
-    <main>
-      <h1>{t("title")}</h1>
-      <p>{t("tagline")}</p>
+    <main className="mx-auto max-w-2xl p-8">
+      <h1 className="text-3xl font-bold">{t("title")}</h1>
+      {/* border-s / ps are "logical": the bar sits on the reading-start side in any language */}
+      <p className="mt-4 border-s-4 border-purple-500 ps-4 text-lg">
+        {t("tagline")}
+      </p>
     </main>
   );
 }
