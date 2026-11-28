@@ -1,6 +1,66 @@
 {
   "Home": {
     "title": "TaroPud",
-    "tagline": "A free-form reading of fate's warp and weft"
+    "tagline": "A free-form reading of fate's warp and weft",
+    "cardsLink": "Browse the cards"
+  },
+  "Cards": {
+    "title": "Card dictionary",
+    "back": "All cards",
+    "fallbackNotice": "This card is not translated into your language yet. Showing English.",
+    "groups": {
+      "major": "Major Arcana",
+      "wands": "Wands",
+      "cups": "Cups",
+      "swords": "Swords",
+      "pentacles": "Pentacles"
+    },
+    "sections": { "upright": "Upright", "reversed": "Reversed" },
+    "aspects": {
+      "love": "Love",
+      "career": "Career",
+      "spiritual": "Spiritual",
+      "mood": "Mood"
+    },
+    "facts": {
+      "element": "Element",
+      "planet": "Planet",
+      "zodiac": "Zodiac",
+      "yesNoUpright": "Yes / No (upright)",
+      "yesNoReversed": "Yes / No (reversed)"
+    },
+    "answers": { "yes": "Yes", "no": "No", "maybe": "Maybe" },
+    "elements": {
+      "fire": "Fire",
+      "water": "Water",
+      "air": "Air",
+      "earth": "Earth"
+    },
+    "planets": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "mars": "Mars",
+      "jupiter": "Jupiter",
+      "saturn": "Saturn",
+      "uranus": "Uranus",
+      "neptune": "Neptune",
+      "pluto": "Pluto"
+    },
+    "zodiac": {
+      "aries": "Aries",
+      "taurus": "Taurus",
+      "gemini": "Gemini",
+      "cancer": "Cancer",
+      "leo": "Leo",
+      "virgo": "Virgo",
+      "libra": "Libra",
+      "scorpio": "Scorpio",
+      "sagittarius": "Sagittarius",
+      "capricorn": "Capricorn",
+      "aquarius": "Aquarius",
+      "pisces": "Pisces"
+    }
   }
 }

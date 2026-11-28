@@ -1,6 +1,61 @@
 {
   "Home": {
     "title": "تاروپود",
-    "tagline": "برداشتی آزاد از تاروپود سرنوشت"
+    "tagline": "برداشتی آزاد از تاروپود سرنوشت",
+    "cardsLink": "مرور کارت‌ها"
+  },
+  "Cards": {
+    "title": "دیکشنری کارت‌ها",
+    "back": "همه‌ی کارت‌ها",
+    "fallbackNotice": "این کارت هنوز به زبان شما ترجمه نشده است. متن انگلیسی نمایش داده می‌شود.",
+    "groups": {
+      "major": "آرکانای کبیر",
+      "wands": "چوب‌دستی",
+      "cups": "جام",
+      "swords": "شمشیر",
+      "pentacles": "سکه"
+    },
+    "sections": { "upright": "راست", "reversed": "وارونه" },
+    "aspects": {
+      "love": "عشق",
+      "career": "کار",
+      "spiritual": "معنوی",
+      "mood": "حال‌وهوا"
+    },
+    "facts": {
+      "element": "عنصر",
+      "planet": "سیاره",
+      "zodiac": "برج",
+      "yesNoUpright": "بله / خیر (راست)",
+      "yesNoReversed": "بله / خیر (وارونه)"
+    },
+    "answers": { "yes": "بله", "no": "خیر", "maybe": "شاید" },
+    "elements": { "fire": "آتش", "water": "آب", "air": "هوا", "earth": "خاک" },
+    "planets": {
+      "sun": "خورشید",
+      "moon": "ماه",
+      "mercury": "عطارد",
+      "venus": "زهره",
+      "mars": "مریخ",
+      "jupiter": "مشتری",
+      "saturn": "زحل",
+      "uranus": "اورانوس",
+      "neptune": "نپتون",
+      "pluto": "پلوتو"
+    },
+    "zodiac": {
+      "aries": "حمل",
+      "taurus": "ثور",
+      "gemini": "جوزا",
+      "cancer": "سرطان",
+      "leo": "اسد",
+      "virgo": "سنبله",
+      "libra": "میزان",
+      "scorpio": "عقرب",
+      "sagittarius": "قوس",
+      "capricorn": "جدی",
+      "aquarius": "دلو",
+      "pisces": "حوت"
+    }
   }
 }
