@@ -16,9 +16,12 @@
 - [ ] Check image licenses and choose a card image set (public domain scans)
 - [x] Add dataset-dependent columns to Card (element, planet, zodiac, yes/no) by migration
 - [x] Seed script
-- [ ] `services/card` (in progress)
-- [ ] Pages: card list and card detail (English fallback when a translation is missing)
-- [ ] Remove the template's demo code (User and Post models, `users.ts`, `seed.ts`)
+- [x] `services/card`
+- [x] Pages: card list and card detail (English fallback when a translation is missing)
+- [x] Remove the template's demo code (User and Post models, `users.ts`, `seed.ts`)
+- [ ] Card images (public domain 1909 scans, license recorded per source)
+- [ ] Persian card texts (AI draft, reviewed by a native speaker)
+- [ ] Cross-check Tarotoo against a second source (e.g. Deckaura): list disagreements, merge keywords
 
 ## Phase 2: Single-card reading
 
