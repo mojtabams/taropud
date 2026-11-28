@@ -12,10 +12,11 @@
 
 - [x] Models: Card, CardTranslation (one row per card per locale)
 - [x] Language skeleton: next-intl, `/en` and `/fa`, right-to-left support
-- [ ] Pick an open dataset; audit all 78 cards and check text and image licenses
-- [ ] Add dataset-dependent columns to Card (element, zodiac, yes/no) by migration
-- [ ] Seed script
-- [ ] `services/card`
+- [x] Pick an open dataset; audit all 78 cards and check the text license
+- [ ] Check image licenses and choose a card image set (public domain scans)
+- [x] Add dataset-dependent columns to Card (element, planet, zodiac, yes/no) by migration
+- [x] Seed script
+- [ ] `services/card` (in progress)
 - [ ] Pages: card list and card detail (English fallback when a translation is missing)
 - [ ] Remove the template's demo code (User and Post models, `users.ts`, `seed.ts`)
 
