@@ -19,3 +19,4 @@ Short notes: what we chose and why. Add a new entry when a decision changes.
 15. **IDs.** Reference data (card, spread) uses auto-increment integers. User-generated data (user, reading) will use UUIDs so shared reading links cannot be guessed.
 16. **Commits.** Conventional Commits, one purpose per commit, explicit paths in `git add`. Never commit `.env`.
 17. **Tailwind CSS 4 with logical utilities.** Use `ms-`, `ps-`, `border-s`, `text-start` instead of left/right classes, so one layout works in both left-to-right and right-to-left languages. Versions pinned.
+18. **Orientation is a boolean.** In a reading, each drawn card has `isReversed` (default false). Card content keeps separate upright and reversed texts; the reading only decides which one to show.
