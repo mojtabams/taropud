@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "dropColumn.card_translation.careerMeaning",
+    "label": "Drop column \"careerMeaning\" from \"card_translation\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "careerMeaning",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"careerMeaning\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerMeaning"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"careerMeaning\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"careerMeaning\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" DROP COLUMN \"careerMeaning\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"careerMeaning\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerMeaning"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"careerMeaning\" on \"card_translation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.card_translation.loveMeaning",
+    "label": "Drop column \"loveMeaning\" from \"card_translation\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "loveMeaning",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"loveMeaning\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveMeaning"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"loveMeaning\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"loveMeaning\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" DROP COLUMN \"loveMeaning\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"loveMeaning\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveMeaning"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"loveMeaning\" on \"card_translation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.card_translation.reversedMeaning",
+    "label": "Drop column \"reversedMeaning\" from \"card_translation\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "reversedMeaning",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"reversedMeaning\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "reversedMeaning"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"reversedMeaning\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"reversedMeaning\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" DROP COLUMN \"reversedMeaning\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"reversedMeaning\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "reversedMeaning"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"reversedMeaning\" on \"card_translation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "dropColumn.card_translation.uprightMeaning",
+    "label": "Drop column \"uprightMeaning\" from \"card_translation\"",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "uprightMeaning",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"uprightMeaning\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "uprightMeaning"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"uprightMeaning\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop column \"uprightMeaning\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" DROP COLUMN \"uprightMeaning\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"uprightMeaning\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "uprightMeaning"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"uprightMeaning\" on \"card_translation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "column.public.card.planet",
+    "label": "Add column \"planet\" to \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "planet",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"planet\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "planet"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"planet\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"planet\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD COLUMN \"planet\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"planet\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "planet"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"planet\" on \"card\""
+        }
+      },
+      {
+        "description": "verify column \"planet\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "planet",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.careerReversed",
+    "label": "Add column \"careerReversed\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "careerReversed",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"careerReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"careerReversed\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"careerReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"careerReversed\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"careerReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"careerReversed\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"careerReversed\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerReversed",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.careerUpright",
+    "label": "Add column \"careerUpright\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "careerUpright",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"careerUpright\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerUpright"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"careerUpright\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"careerUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"careerUpright\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"careerUpright\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerUpright"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"careerUpright\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"careerUpright\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "careerUpright",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.loveReversed",
+    "label": "Add column \"loveReversed\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "loveReversed",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"loveReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"loveReversed\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"loveReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"loveReversed\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"loveReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"loveReversed\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"loveReversed\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveReversed",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.loveUpright",
+    "label": "Add column \"loveUpright\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "loveUpright",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"loveUpright\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveUpright"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"loveUpright\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"loveUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"loveUpright\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"loveUpright\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveUpright"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"loveUpright\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"loveUpright\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "loveUpright",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.moodReversed",
+    "label": "Add column \"moodReversed\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "moodReversed",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"moodReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"moodReversed\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"moodReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"moodReversed\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"moodReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"moodReversed\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"moodReversed\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodReversed",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.moodUpright",
+    "label": "Add column \"moodUpright\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "moodUpright",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"moodUpright\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodUpright"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"moodUpright\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"moodUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"moodUpright\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"moodUpright\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodUpright"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"moodUpright\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"moodUpright\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "moodUpright",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.spiritualReversed",
+    "label": "Add column \"spiritualReversed\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "spiritualReversed",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"spiritualReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"spiritualReversed\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"spiritualReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"spiritualReversed\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"spiritualReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"spiritualReversed\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"spiritualReversed\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualReversed",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.card_translation.spiritualUpright",
+    "label": "Add column \"spiritualUpright\" to \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "spiritualUpright",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"spiritualUpright\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualUpright"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"spiritualUpright\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"spiritualUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"spiritualUpright\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"spiritualUpright\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualUpright"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"spiritualUpright\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"spiritualUpright\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "spiritualUpright",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card.element",
+    "label": "Add column element to card",
+    "summary": "Adds column element to table card",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"element\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "element"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"element\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"element\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD COLUMN \"element\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"element\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ALTER COLUMN \"element\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"element\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "element"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"element\" on \"card\""
+        }
+      },
+      {
+        "description": "verify column \"element\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "element",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"element\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "element"
+        ]
+      },
+      {
+        "description": "verify column \"element\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "element",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card.yesNo",
+    "label": "Add column yesNo to card",
+    "summary": "Adds column yesNo to table card",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"yesNo\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNo"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"yesNo\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"yesNo\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD COLUMN \"yesNo\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"yesNo\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ALTER COLUMN \"yesNo\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"yesNo\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNo"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"yesNo\" on \"card\""
+        }
+      },
+      {
+        "description": "verify column \"yesNo\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNo",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"yesNo\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNo"
+        ]
+      },
+      {
+        "description": "verify column \"yesNo\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNo",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card.yesNoReversed",
+    "label": "Add column yesNoReversed to card",
+    "summary": "Adds column yesNoReversed to table card",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"yesNoReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNoReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"yesNoReversed\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"yesNoReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD COLUMN \"yesNoReversed\" text DEFAULT ('') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"yesNoReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ALTER COLUMN \"yesNoReversed\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"yesNoReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNoReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"yesNoReversed\" on \"card\""
+        }
+      },
+      {
+        "description": "verify column \"yesNoReversed\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNoReversed",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"yesNoReversed\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNoReversed"
+        ]
+      },
+      {
+        "description": "verify column \"yesNoReversed\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "yesNoReversed",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card.zodiacSigns",
+    "label": "Add column zodiacSigns to card",
+    "summary": "Adds column zodiacSigns to table card",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"zodiacSigns\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "zodiacSigns"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"zodiacSigns\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"zodiacSigns\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD COLUMN \"zodiacSigns\" text[] DEFAULT ('{}') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"zodiacSigns\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ALTER COLUMN \"zodiacSigns\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"zodiacSigns\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "zodiacSigns"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"zodiacSigns\" on \"card\""
+        }
+      },
+      {
+        "description": "verify column \"zodiacSigns\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "zodiacSigns",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"zodiacSigns\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "zodiacSigns"
+        ]
+      },
+      {
+        "description": "verify column \"zodiacSigns\" has type \"text[]\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card",
+          "zodiacSigns",
+          "text[]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card_translation.keywordsReversed",
+    "label": "Add column keywordsReversed to card_translation",
+    "summary": "Adds column keywordsReversed to table card_translation",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card_translation"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"keywordsReversed\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsReversed"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"keywordsReversed\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"keywordsReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"keywordsReversed\" text[] DEFAULT ('{}') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"keywordsReversed\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ALTER COLUMN \"keywordsReversed\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"keywordsReversed\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsReversed"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"keywordsReversed\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"keywordsReversed\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsReversed",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"keywordsReversed\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsReversed"
+        ]
+      },
+      {
+        "description": "verify column \"keywordsReversed\" has type \"text[]\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsReversed",
+          "text[]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.card_translation.keywordsUpright",
+    "label": "Add column keywordsUpright to card_translation",
+    "summary": "Adds column keywordsUpright to table card_translation",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "card_translation"
+      }
+    },
+    "operationClass": "additive",
+    "precheck": [
+      {
+        "description": "ensure column \"keywordsUpright\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsUpright"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"keywordsUpright\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"keywordsUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD COLUMN \"keywordsUpright\" text[] DEFAULT ('{}') NOT NULL"
+      },
+      {
+        "description": "drop temporary default from column \"keywordsUpright\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ALTER COLUMN \"keywordsUpright\" DROP DEFAULT"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"keywordsUpright\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsUpright"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"keywordsUpright\" on \"card_translation\""
+        }
+      },
+      {
+        "description": "verify column \"keywordsUpright\" is NOT NULL",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsUpright",
+          "NO"
+        ]
+      },
+      {
+        "description": "verify column \"keywordsUpright\" has no default after temporary default removal",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsUpright"
+        ]
+      },
+      {
+        "description": "verify column \"keywordsUpright\" has type \"text[]\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "card_translation",
+          "keywordsUpright",
+          "text[]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.card.card_zodiacSigns_elem_not_null_8fd166a6",
+    "label": "Add check constraint \"card_zodiacSigns_elem_not_null_8fd166a6\" on \"card\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_zodiacSigns_elem_not_null_8fd166a6",
+        "table": "card"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_zodiacSigns_elem_not_null_8fd166a6\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_zodiacSigns_elem_not_null_8fd166a6",
+          "public",
+          "\"public\".\"card\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_zodiacSigns_elem_not_null_8fd166a6\" on \"card\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_zodiacSigns_elem_not_null_8fd166a6\"",
+        "sql": "ALTER TABLE \"public\".\"card\" ADD CONSTRAINT \"card_zodiacSigns_elem_not_null_8fd166a6\" CHECK (array_position(\"zodiacSigns\", NULL) IS NULL)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_zodiacSigns_elem_not_null_8fd166a6\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_zodiacSigns_elem_not_null_8fd166a6",
+          "public",
+          "\"public\".\"card\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.card_translation.card_translation_keywordsReversed_elem_not_null_e7d5370b",
+    "label": "Add check constraint \"card_translation_keywordsReversed_elem_not_null_e7d5370b\" on \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_translation_keywordsReversed_elem_not_null_e7d5370b",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_translation_keywordsReversed_elem_not_null_e7d5370b\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_translation_keywordsReversed_elem_not_null_e7d5370b",
+          "public",
+          "\"public\".\"card_translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_translation_keywordsReversed_elem_not_null_e7d5370b\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_translation_keywordsReversed_elem_not_null_e7d5370b\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD CONSTRAINT \"card_translation_keywordsReversed_elem_not_null_e7d5370b\" CHECK (array_position(\"keywordsReversed\", NULL) IS NULL)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_translation_keywordsReversed_elem_not_null_e7d5370b\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_translation_keywordsReversed_elem_not_null_e7d5370b",
+          "public",
+          "\"public\".\"card_translation\"",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.card_translation.card_translation_keywordsUpright_elem_not_null_e90cb09a",
+    "label": "Add check constraint \"card_translation_keywordsUpright_elem_not_null_e90cb09a\" on \"card_translation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "card_translation_keywordsUpright_elem_not_null_e90cb09a",
+        "table": "card_translation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"card_translation_keywordsUpright_elem_not_null_e90cb09a\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "card_translation_keywordsUpright_elem_not_null_e90cb09a",
+          "public",
+          "\"public\".\"card_translation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"card_translation_keywordsUpright_elem_not_null_e90cb09a\" on \"card_translation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"card_translation_keywordsUpright_elem_not_null_e90cb09a\"",
+        "sql": "ALTER TABLE \"public\".\"card_translation\" ADD CONSTRAINT \"card_translation_keywordsUpright_elem_not_null_e90cb09a\" CHECK (array_position(\"keywordsUpright\", NULL) IS NULL)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"card_translation_keywordsUpright_elem_not_null_e90cb09a\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "card_translation_keywordsUpright_elem_not_null_e90cb09a",
+          "public",
+          "\"public\".\"card_translation\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

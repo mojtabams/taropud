@@ -14,6 +14,21 @@ enum Suit {
   Pentacles = "pentacles"
 }
 
+enum Element {
+  @@type("pg/text@1")
+  Fire  = "fire"
+  Water = "water"
+  Air   = "air"
+  Earth = "earth"
+}
+
+enum YesNo {
+  @@type("pg/text@1")
+  Yes   = "yes"
+  No    = "no"
+  Maybe = "maybe"
+}
+
 // Language-independent facts about a card. Words live in CardTranslation.
 model Card {
   id        Int     @id @default(autoincrement())
@@ -23,6 +38,13 @@ model Card {
   suit      Suit?             // empty for the Major Arcana
   sortOrder Int     @unique   // one global order, 0 to 77
 
+// Lowercase keys ("air", "aquarius"). Display names live in messages/*.json.
+  element       String    
+  planet        String?       // lowercase key; empty for the Aces and Pages_ empty for 8 cards in the dataset
+  zodiacSigns   String[]      // lowercase keys: one sign, or the three signs of the card's element
+  yesNo         String        // "yes" | "no" | "maybe", checked when seeding
+  yesNoReversed String
+  
   translations CardTranslation[]
 
   @@map("card")              // table name "card" instead of the quoted "Card"

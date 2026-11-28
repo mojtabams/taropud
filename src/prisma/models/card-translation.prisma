@@ -1,15 +1,29 @@
 // use prisma-8
 
 // One row per card per language. Adding a language adds rows, never columns.
+// Every aspect comes as an Upright/Reversed pair, so code can pick the column
+// from "aspect + orientation".
 model CardTranslation {
   id              Int    @id @default(autoincrement())
   cardId          Int
   locale          String(storage: varchar, length: 16)  // "en", "fa", later maybe "tlh"
   name            String
-  uprightMeaning  String
-  reversedMeaning String
-  loveMeaning     String?
-  careerMeaning   String?
+
+  keywordsUpright  String[]
+  keywordsReversed String[]
+
+  // uprightMeaning  String
+  // reversedMeaning String
+
+  // Optional: a language can start without them and fill them in later.
+  loveUpright       String?
+  loveReversed      String?
+  careerUpright     String?
+  careerReversed    String?
+  spiritualUpright  String?
+  spiritualReversed String?
+  moodUpright       String?
+  moodReversed      String?
 
   card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
 

@@ -38,6 +38,27 @@
               }
             ]
           },
+          "Element": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Fire",
+                "value": "fire"
+              },
+              {
+                "name": "Water",
+                "value": "water"
+              },
+              {
+                "name": "Air",
+                "value": "air"
+              },
+              {
+                "name": "Earth",
+                "value": "earth"
+              }
+            ]
+          },
           "Suit": {
             "codecId": "pg/text@1",
             "members": [
@@ -58,6 +79,23 @@
                 "value": "pentacles"
               }
             ]
+          },
+          "YesNo": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Yes",
+                "value": "yes"
+              },
+              {
+                "name": "No",
+                "value": "no"
+              },
+              {
+                "name": "Maybe",
+                "value": "maybe"
+              }
+            ]
           }
         },
         "models": {
@@ -76,6 +114,13 @@
                   "plane": "domain"
                 }
               },
+              "element": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -87,6 +132,13 @@
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "planet": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -116,6 +168,30 @@
                   "namespaceId": "public",
                   "plane": "domain"
                 }
+              },
+              "yesNo": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "yesNoReversed": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "zodiacSigns": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -140,11 +216,17 @@
                 "arcana": {
                   "column": "arcana"
                 },
+                "element": {
+                  "column": "element"
+                },
                 "id": {
                   "column": "id"
                 },
                 "number": {
                   "column": "number"
+                },
+                "planet": {
+                  "column": "planet"
                 },
                 "slug": {
                   "column": "slug"
@@ -154,6 +236,15 @@
                 },
                 "suit": {
                   "column": "suit"
+                },
+                "yesNo": {
+                  "column": "yesNo"
+                },
+                "yesNoReversed": {
+                  "column": "yesNoReversed"
+                },
+                "zodiacSigns": {
+                  "column": "zodiacSigns"
                 }
               },
               "namespaceId": "public",
@@ -169,7 +260,14 @@
                   "kind": "scalar"
                 }
               },
-              "careerMeaning": {
+              "careerReversed": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "careerUpright": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -183,6 +281,26 @@
                   "kind": "scalar"
                 }
               },
+              "keywordsReversed": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "keywordsUpright": {
+                "many": {
+                  "elementNullable": false
+                },
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "locale": {
                 "nullable": false,
                 "type": {
@@ -193,7 +311,28 @@
                   }
                 }
               },
-              "loveMeaning": {
+              "loveReversed": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "loveUpright": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "moodReversed": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "moodUpright": {
                 "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
@@ -207,15 +346,15 @@
                   "kind": "scalar"
                 }
               },
-              "reversedMeaning": {
-                "nullable": false,
+              "spiritualReversed": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "uprightMeaning": {
-                "nullable": false,
+              "spiritualUpright": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -245,26 +384,44 @@
                 "cardId": {
                   "column": "cardId"
                 },
-                "careerMeaning": {
-                  "column": "careerMeaning"
+                "careerReversed": {
+                  "column": "careerReversed"
+                },
+                "careerUpright": {
+                  "column": "careerUpright"
                 },
                 "id": {
                   "column": "id"
                 },
+                "keywordsReversed": {
+                  "column": "keywordsReversed"
+                },
+                "keywordsUpright": {
+                  "column": "keywordsUpright"
+                },
                 "locale": {
                   "column": "locale"
                 },
-                "loveMeaning": {
-                  "column": "loveMeaning"
+                "loveReversed": {
+                  "column": "loveReversed"
+                },
+                "loveUpright": {
+                  "column": "loveUpright"
+                },
+                "moodReversed": {
+                  "column": "moodReversed"
+                },
+                "moodUpright": {
+                  "column": "moodUpright"
                 },
                 "name": {
                   "column": "name"
                 },
-                "reversedMeaning": {
-                  "column": "reversedMeaning"
+                "spiritualReversed": {
+                  "column": "spiritualReversed"
                 },
-                "uprightMeaning": {
-                  "column": "uprightMeaning"
+                "spiritualUpright": {
+                  "column": "spiritualUpright"
                 }
               },
               "namespaceId": "public",
@@ -625,6 +782,11 @@
                   "expression": "\"suit\" IN ('wands', 'cups', 'swords', 'pentacles')",
                   "name": "card_suit_check_2848981f",
                   "prefix": "card_suit_check"
+                },
+                {
+                  "expression": "array_position(\"zodiacSigns\", NULL) IS NULL",
+                  "name": "card_zodiacSigns_elem_not_null_8fd166a6",
+                  "prefix": "card_zodiacSigns_elem_not_null"
                 }
               ],
               "columns": {
@@ -639,6 +801,11 @@
                     "plane": "storage"
                   }
                 },
+                "element": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
@@ -652,6 +819,11 @@
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
+                },
+                "planet": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 },
                 "slug": {
                   "codecId": "pg/text@1",
@@ -673,6 +845,24 @@
                     "namespaceId": "public",
                     "plane": "storage"
                   }
+                },
+                "yesNo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "yesNoReversed": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "zodiacSigns": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
                 }
               },
               "foreignKeys": [],
@@ -696,13 +886,30 @@
               ]
             },
             "card_translation": {
+              "checks": [
+                {
+                  "expression": "array_position(\"keywordsReversed\", NULL) IS NULL",
+                  "name": "card_translation_keywordsReversed_elem_not_null_e7d5370b",
+                  "prefix": "card_translation_keywordsReversed_elem_not_null"
+                },
+                {
+                  "expression": "array_position(\"keywordsUpright\", NULL) IS NULL",
+                  "name": "card_translation_keywordsUpright_elem_not_null_e90cb09a",
+                  "prefix": "card_translation_keywordsUpright_elem_not_null"
+                }
+              ],
               "columns": {
                 "cardId": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
                   "nullable": false
                 },
-                "careerMeaning": {
+                "careerReversed": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "careerUpright": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -716,6 +923,22 @@
                   },
                   "nullable": false
                 },
+                "keywordsReversed": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
+                "keywordsUpright": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "many": {
+                    "elementNullable": false
+                  },
+                  "nullable": false
+                },
                 "locale": {
                   "codecId": "sql/varchar@1",
                   "dataType": "pg/varchar",
@@ -724,7 +947,22 @@
                     "length": 16
                   }
                 },
-                "loveMeaning": {
+                "loveReversed": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "loveUpright": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "moodReversed": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "moodUpright": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
@@ -734,15 +972,15 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "reversedMeaning": {
+                "spiritualReversed": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": true
                 },
-                "uprightMeaning": {
+                "spiritualUpright": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
-                  "nullable": false
+                  "nullable": true
                 }
               },
               "foreignKeys": [
@@ -800,6 +1038,15 @@
                 "minor"
               ]
             },
+            "Element": {
+              "kind": "valueSet",
+              "values": [
+                "fire",
+                "water",
+                "air",
+                "earth"
+              ]
+            },
             "Suit": {
               "kind": "valueSet",
               "values": [
@@ -808,6 +1055,14 @@
                 "swords",
                 "pentacles"
               ]
+            },
+            "YesNo": {
+              "kind": "valueSet",
+              "values": [
+                "yes",
+                "no",
+                "maybe"
+              ]
             }
           }
         },
@@ -815,7 +1070,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e63eef483eaa21dac7f895dcd2785f5e457ee074840566b8c859a03b36d5b667"
+    "storageHash": "959d48750cdbad16ce2fed370c182af2c935abd7e79218f8f4bde5048a774f05"
   },
   "execution": {
     "executionHash": "0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49",

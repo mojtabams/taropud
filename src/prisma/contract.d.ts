@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e63eef483eaa21dac7f895dcd2785f5e457ee074840566b8c859a03b36d5b667'>;
+  StorageHashBase<'959d48750cdbad16ce2fed370c182af2c935abd7e79218f8f4bde5048a774f05'>;
 export type ExecutionHash =
   ExecutionHashBase<'0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49'>;
 export type ProfileHash =
@@ -328,23 +328,34 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 export namespace Models {
   export type public_Card = {
     arcana: FieldOutputTypes['public']['Card']['arcana'];
+    element: FieldOutputTypes['public']['Card']['element'];
     id: FieldOutputTypes['public']['Card']['id'];
     number: FieldOutputTypes['public']['Card']['number'];
+    planet: FieldOutputTypes['public']['Card']['planet'];
     slug: FieldOutputTypes['public']['Card']['slug'];
     sortOrder: FieldOutputTypes['public']['Card']['sortOrder'];
     suit: FieldOutputTypes['public']['Card']['suit'];
+    yesNo: FieldOutputTypes['public']['Card']['yesNo'];
+    yesNoReversed: FieldOutputTypes['public']['Card']['yesNoReversed'];
+    zodiacSigns: FieldOutputTypes['public']['Card']['zodiacSigns'];
     translations: public_CardTranslation[];
     readonly [RelationKeys]?: 'translations';
   };
   export type public_CardTranslation = {
     cardId: FieldOutputTypes['public']['CardTranslation']['cardId'];
-    careerMeaning: FieldOutputTypes['public']['CardTranslation']['careerMeaning'];
+    careerReversed: FieldOutputTypes['public']['CardTranslation']['careerReversed'];
+    careerUpright: FieldOutputTypes['public']['CardTranslation']['careerUpright'];
     id: FieldOutputTypes['public']['CardTranslation']['id'];
+    keywordsReversed: FieldOutputTypes['public']['CardTranslation']['keywordsReversed'];
+    keywordsUpright: FieldOutputTypes['public']['CardTranslation']['keywordsUpright'];
     locale: FieldOutputTypes['public']['CardTranslation']['locale'];
-    loveMeaning: FieldOutputTypes['public']['CardTranslation']['loveMeaning'];
+    loveReversed: FieldOutputTypes['public']['CardTranslation']['loveReversed'];
+    loveUpright: FieldOutputTypes['public']['CardTranslation']['loveUpright'];
+    moodReversed: FieldOutputTypes['public']['CardTranslation']['moodReversed'];
+    moodUpright: FieldOutputTypes['public']['CardTranslation']['moodUpright'];
     name: FieldOutputTypes['public']['CardTranslation']['name'];
-    reversedMeaning: FieldOutputTypes['public']['CardTranslation']['reversedMeaning'];
-    uprightMeaning: FieldOutputTypes['public']['CardTranslation']['uprightMeaning'];
+    spiritualReversed: FieldOutputTypes['public']['CardTranslation']['spiritualReversed'];
+    spiritualUpright: FieldOutputTypes['public']['CardTranslation']['spiritualUpright'];
     card: public_Card;
     readonly [RelationKeys]?: 'card';
   };
@@ -527,6 +538,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly element: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -541,6 +558,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly planet: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly slug: {
@@ -561,6 +584,24 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly yesNo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly yesNoReversed: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly zodiacSigns: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: { readonly elementNullable: false };
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [
@@ -578,7 +619,13 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly careerMeaning: {
+                readonly careerReversed: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly careerUpright: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
@@ -594,6 +641,18 @@ type ContractBase = Omit<
                   };
                   readonly many: false;
                 };
+                readonly keywordsReversed: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: { readonly elementNullable: false };
+                };
+                readonly keywordsUpright: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: { readonly elementNullable: false };
+                };
                 readonly locale: {
                   readonly dataType: 'pg/varchar';
                   readonly codecId: 'sql/varchar@1';
@@ -601,7 +660,25 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 16 };
                   readonly many: false;
                 };
-                readonly loveMeaning: {
+                readonly loveReversed: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly loveUpright: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly moodReversed: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly moodUpright: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
@@ -613,16 +690,16 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly reversedMeaning: {
+                readonly spiritualReversed: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
-                readonly uprightMeaning: {
+                readonly spiritualUpright: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
               };
@@ -657,9 +734,17 @@ type ContractBase = Omit<
               readonly kind: 'valueSet';
               readonly values: readonly ['major', 'minor'];
             };
+            readonly Element: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['fire', 'water', 'air', 'earth'];
+            };
             readonly Suit: {
               readonly kind: 'valueSet';
               readonly values: readonly ['wands', 'cups', 'swords', 'pentacles'];
+            };
+            readonly YesNo: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['yes', 'no', 'maybe'];
             };
           };
         };
@@ -690,6 +775,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly element: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
@@ -697,6 +786,10 @@ type ContractBase = Omit<
               readonly number: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly planet: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly slug: {
                 readonly nullable: false;
@@ -709,6 +802,19 @@ type ContractBase = Omit<
               readonly suit: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly yesNo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly yesNoReversed: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly zodiacSigns: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: false };
               };
             };
             readonly relations: {
@@ -729,11 +835,16 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly arcana: { readonly column: 'arcana' };
+                readonly element: { readonly column: 'element' };
                 readonly id: { readonly column: 'id' };
                 readonly number: { readonly column: 'number' };
+                readonly planet: { readonly column: 'planet' };
                 readonly slug: { readonly column: 'slug' };
                 readonly sortOrder: { readonly column: 'sortOrder' };
                 readonly suit: { readonly column: 'suit' };
+                readonly yesNo: { readonly column: 'yesNo' };
+                readonly yesNoReversed: { readonly column: 'yesNoReversed' };
+                readonly zodiacSigns: { readonly column: 'zodiacSigns' };
               };
             };
           };
@@ -743,13 +854,27 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly careerMeaning: {
+              readonly careerReversed: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly careerUpright: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly keywordsReversed: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: false };
+              };
+              readonly keywordsUpright: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly many: { readonly elementNullable: false };
               };
               readonly locale: {
                 readonly nullable: false;
@@ -759,7 +884,19 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly length: 16 };
                 };
               };
-              readonly loveMeaning: {
+              readonly loveReversed: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly loveUpright: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly moodReversed: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly moodUpright: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -767,12 +904,12 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly reversedMeaning: {
-                readonly nullable: false;
+              readonly spiritualReversed: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly uprightMeaning: {
-                readonly nullable: false;
+              readonly spiritualUpright: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
@@ -792,13 +929,19 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly cardId: { readonly column: 'cardId' };
-                readonly careerMeaning: { readonly column: 'careerMeaning' };
+                readonly careerReversed: { readonly column: 'careerReversed' };
+                readonly careerUpright: { readonly column: 'careerUpright' };
                 readonly id: { readonly column: 'id' };
+                readonly keywordsReversed: { readonly column: 'keywordsReversed' };
+                readonly keywordsUpright: { readonly column: 'keywordsUpright' };
                 readonly locale: { readonly column: 'locale' };
-                readonly loveMeaning: { readonly column: 'loveMeaning' };
+                readonly loveReversed: { readonly column: 'loveReversed' };
+                readonly loveUpright: { readonly column: 'loveUpright' };
+                readonly moodReversed: { readonly column: 'moodReversed' };
+                readonly moodUpright: { readonly column: 'moodUpright' };
                 readonly name: { readonly column: 'name' };
-                readonly reversedMeaning: { readonly column: 'reversedMeaning' };
-                readonly uprightMeaning: { readonly column: 'uprightMeaning' };
+                readonly spiritualReversed: { readonly column: 'spiritualReversed' };
+                readonly spiritualUpright: { readonly column: 'spiritualUpright' };
               };
             };
           };
@@ -928,6 +1071,15 @@ type ContractBase = Omit<
               { readonly name: 'Minor'; readonly value: 'minor' },
             ];
           };
+          readonly Element: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Fire'; readonly value: 'fire' },
+              { readonly name: 'Water'; readonly value: 'water' },
+              { readonly name: 'Air'; readonly value: 'air' },
+              { readonly name: 'Earth'; readonly value: 'earth' },
+            ];
+          };
           readonly Suit: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
@@ -937,17 +1089,36 @@ type ContractBase = Omit<
               { readonly name: 'Pentacles'; readonly value: 'pentacles' },
             ];
           };
+          readonly YesNo: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Yes'; readonly value: 'yes' },
+              { readonly name: 'No'; readonly value: 'no' },
+              { readonly name: 'Maybe'; readonly value: 'maybe' },
+            ];
+          };
         };
         readonly enumMemberTypes?: {
           readonly Arcana: readonly [
             { readonly name: 'Major'; readonly value: 'major' },
             { readonly name: 'Minor'; readonly value: 'minor' },
           ];
+          readonly Element: readonly [
+            { readonly name: 'Fire'; readonly value: 'fire' },
+            { readonly name: 'Water'; readonly value: 'water' },
+            { readonly name: 'Air'; readonly value: 'air' },
+            { readonly name: 'Earth'; readonly value: 'earth' },
+          ];
           readonly Suit: readonly [
             { readonly name: 'Wands'; readonly value: 'wands' },
             { readonly name: 'Cups'; readonly value: 'cups' },
             { readonly name: 'Swords'; readonly value: 'swords' },
             { readonly name: 'Pentacles'; readonly value: 'pentacles' },
+          ];
+          readonly YesNo: readonly [
+            { readonly name: 'Yes'; readonly value: 'yes' },
+            { readonly name: 'No'; readonly value: 'no' },
+            { readonly name: 'Maybe'; readonly value: 'maybe' },
           ];
         };
       };
