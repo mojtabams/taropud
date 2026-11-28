@@ -15,7 +15,7 @@
       "swords": "شمشیر",
       "pentacles": "سکه"
     },
-    "sections": { "upright": "راست", "reversed": "وارونه" },
+    "sections": { "upright": "مستقیم", "reversed": "معکوس" },
     "aspects": {
       "love": "عشق",
       "career": "کار",
@@ -26,8 +26,8 @@
       "element": "عنصر",
       "planet": "سیاره",
       "zodiac": "برج",
-      "yesNoUpright": "بله / خیر (راست)",
-      "yesNoReversed": "بله / خیر (وارونه)"
+      "yesNoUpright": "بله / خیر (مستقیم)",
+      "yesNoReversed": "بله / خیر (معکوس)"
     },
     "answers": { "yes": "بله", "no": "خیر", "maybe": "شاید" },
     "elements": { "fire": "آتش", "water": "آب", "air": "هوا", "earth": "خاک" },
