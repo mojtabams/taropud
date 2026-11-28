@@ -1,0 +1,18 @@
+// use prisma-8
+
+// One row per card per language. Adding a language adds rows, never columns.
+model CardTranslation {
+  id              Int    @id @default(autoincrement())
+  cardId          Int
+  locale          String(storage: varchar, length: 16)  // "en", "fa", later maybe "tlh"
+  name            String
+  uprightMeaning  String
+  reversedMeaning String
+  loveMeaning     String?
+  careerMeaning   String?
+
+  card Card @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@unique([cardId, locale])   // a card has at most one translation per language
+  @@map("card_translation")
+}

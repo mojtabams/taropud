@@ -11,12 +11,266 @@
     "User": {
       "model": "User",
       "namespace": "public"
+    },
+    "card": {
+      "model": "Card",
+      "namespace": "public"
+    },
+    "card_translation": {
+      "model": "CardTranslation",
+      "namespace": "public"
     }
   },
   "domain": {
     "namespaces": {
       "public": {
+        "enum": {
+          "Arcana": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Major",
+                "value": "major"
+              },
+              {
+                "name": "Minor",
+                "value": "minor"
+              }
+            ]
+          },
+          "Suit": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "Wands",
+                "value": "wands"
+              },
+              {
+                "name": "Cups",
+                "value": "cups"
+              },
+              {
+                "name": "Swords",
+                "value": "swords"
+              },
+              {
+                "name": "Pentacles",
+                "value": "pentacles"
+              }
+            ]
+          }
+        },
         "models": {
+          "Card": {
+            "fields": {
+              "arcana": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Arcana",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "number": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "slug": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sortOrder": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "suit": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "Suit",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              }
+            },
+            "relations": {
+              "translations": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "cardId"
+                  ]
+                },
+                "to": {
+                  "model": "CardTranslation",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "arcana": {
+                  "column": "arcana"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "number": {
+                  "column": "number"
+                },
+                "slug": {
+                  "column": "slug"
+                },
+                "sortOrder": {
+                  "column": "sortOrder"
+                },
+                "suit": {
+                  "column": "suit"
+                }
+              },
+              "namespaceId": "public",
+              "table": "card"
+            }
+          },
+          "CardTranslation": {
+            "fields": {
+              "cardId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "careerMeaning": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "sql/varchar@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "length": 16
+                  }
+                }
+              },
+              "loveMeaning": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "reversedMeaning": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "uprightMeaning": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "card": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "cardId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "Card",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "cardId": {
+                  "column": "cardId"
+                },
+                "careerMeaning": {
+                  "column": "careerMeaning"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "locale": {
+                  "column": "locale"
+                },
+                "loveMeaning": {
+                  "column": "loveMeaning"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "reversedMeaning": {
+                  "column": "reversedMeaning"
+                },
+                "uprightMeaning": {
+                  "column": "uprightMeaning"
+                }
+              },
+              "namespaceId": "public",
+              "table": "card_translation"
+            }
+          },
           "Post": {
             "fields": {
               "authorId": {
@@ -359,6 +613,201 @@
                   ]
                 }
               ]
+            },
+            "card": {
+              "checks": [
+                {
+                  "expression": "\"arcana\" IN ('major', 'minor')",
+                  "name": "card_arcana_check_6c409c3a",
+                  "prefix": "card_arcana_check"
+                },
+                {
+                  "expression": "\"suit\" IN ('wands', 'cups', 'swords', 'pentacles')",
+                  "name": "card_suit_check_2848981f",
+                  "prefix": "card_suit_check"
+                }
+              ],
+              "columns": {
+                "arcana": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Arcana",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "number": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "slug": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "sortOrder": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "suit": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "Suit",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "slug"
+                  ]
+                },
+                {
+                  "columns": [
+                    "sortOrder"
+                  ]
+                }
+              ]
+            },
+            "card_translation": {
+              "columns": {
+                "cardId": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                },
+                "careerMeaning": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "locale": {
+                  "codecId": "sql/varchar@1",
+                  "dataType": "pg/varchar",
+                  "nullable": false,
+                  "typeParams": {
+                    "length": 16
+                  }
+                },
+                "loveMeaning": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "reversedMeaning": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "uprightMeaning": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "card_translation_cardId_idx_c511c1e1"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "cardId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "card_translation"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "card"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "cardId"
+                  ],
+                  "name": "card_translation_cardId_idx_c511c1e1",
+                  "prefix": "card_translation_cardId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": [
+                {
+                  "columns": [
+                    "cardId",
+                    "locale"
+                  ]
+                }
+              ]
+            }
+          },
+          "valueSet": {
+            "Arcana": {
+              "kind": "valueSet",
+              "values": [
+                "major",
+                "minor"
+              ]
+            },
+            "Suit": {
+              "kind": "valueSet",
+              "values": [
+                "wands",
+                "cups",
+                "swords",
+                "pentacles"
+              ]
             }
           }
         },
@@ -366,7 +815,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "920a87b50729a867e21706dd0fa5c3739e273a84ed89eb2f3525633b2d6ef85c"
+    "storageHash": "e63eef483eaa21dac7f895dcd2785f5e457ee074840566b8c859a03b36d5b667"
   },
   "execution": {
     "executionHash": "0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49",

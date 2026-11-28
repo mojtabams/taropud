@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'920a87b50729a867e21706dd0fa5c3739e273a84ed89eb2f3525633b2d6ef85c'>;
+  StorageHashBase<'e63eef483eaa21dac7f895dcd2785f5e457ee074840566b8c859a03b36d5b667'>;
 export type ExecutionHash =
   ExecutionHashBase<'0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49'>;
 export type ProfileHash =
@@ -270,7 +270,19 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly public: {
+    readonly models: {
+      readonly Card: {
+        readonly arcana: { readonly output: 'major' | 'minor'; readonly input: 'major' | 'minor' };
+        readonly suit: {
+          readonly output: 'wands' | 'cups' | 'swords' | 'pentacles';
+          readonly input: 'wands' | 'cups' | 'swords' | 'pentacles';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -287,7 +299,17 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly public: {
+    readonly card: {
+      readonly arcana: { readonly output: 'major' | 'minor'; readonly input: 'major' | 'minor' };
+      readonly suit: {
+        readonly output: 'wands' | 'cups' | 'swords' | 'pentacles';
+        readonly input: 'wands' | 'cups' | 'swords' | 'pentacles';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -304,6 +326,28 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_Card = {
+    arcana: FieldOutputTypes['public']['Card']['arcana'];
+    id: FieldOutputTypes['public']['Card']['id'];
+    number: FieldOutputTypes['public']['Card']['number'];
+    slug: FieldOutputTypes['public']['Card']['slug'];
+    sortOrder: FieldOutputTypes['public']['Card']['sortOrder'];
+    suit: FieldOutputTypes['public']['Card']['suit'];
+    translations: public_CardTranslation[];
+    readonly [RelationKeys]?: 'translations';
+  };
+  export type public_CardTranslation = {
+    cardId: FieldOutputTypes['public']['CardTranslation']['cardId'];
+    careerMeaning: FieldOutputTypes['public']['CardTranslation']['careerMeaning'];
+    id: FieldOutputTypes['public']['CardTranslation']['id'];
+    locale: FieldOutputTypes['public']['CardTranslation']['locale'];
+    loveMeaning: FieldOutputTypes['public']['CardTranslation']['loveMeaning'];
+    name: FieldOutputTypes['public']['CardTranslation']['name'];
+    reversedMeaning: FieldOutputTypes['public']['CardTranslation']['reversedMeaning'];
+    uprightMeaning: FieldOutputTypes['public']['CardTranslation']['uprightMeaning'];
+    card: public_Card;
+    readonly [RelationKeys]?: 'card';
+  };
   export type public_Post = {
     authorId: FieldOutputTypes['public']['Post']['authorId'];
     content: FieldOutputTypes['public']['Post']['content'];
@@ -328,6 +372,8 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    Card: Models.public_Card;
+    CardTranslation: Models.public_CardTranslation;
     Post: Models.public_Post;
     User: Models.public_User;
   };
@@ -473,6 +519,148 @@ type ContractBase = Omit<
               indexes: readonly [];
               foreignKeys: readonly [];
             };
+            readonly card: {
+              columns: {
+                readonly arcana: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly number: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly slug: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly sortOrder: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly suit: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['slug'] },
+                { readonly columns: readonly ['sortOrder'] },
+              ];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly card_translation: {
+              columns: {
+                readonly cardId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly careerMeaning: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly locale: {
+                  readonly dataType: 'pg/varchar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly length: 16 };
+                  readonly many: false;
+                };
+                readonly loveMeaning: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly reversedMeaning: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly uprightMeaning: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['cardId', 'locale'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'card_translation_cardId_idx_c511c1e1';
+                  readonly prefix: 'card_translation_cardId_idx';
+                  readonly columns: readonly ['cardId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'card_translation';
+                    readonly columns: readonly ['cardId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'card';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+          };
+          readonly valueSet: {
+            readonly Arcana: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['major', 'minor'];
+            };
+            readonly Suit: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['wands', 'cups', 'swords', 'pentacles'];
+            };
           };
         };
       };
@@ -486,11 +674,134 @@ type ContractBase = Omit<
   readonly roots: {
     readonly Post: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+    readonly card: { readonly namespace: 'public' & NamespaceId; readonly model: 'Card' };
+    readonly card_translation: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'CardTranslation';
+    };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly Card: {
+            readonly fields: {
+              readonly arcana: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly number: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly slug: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly sortOrder: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly suit: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly translations: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'CardTranslation';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['cardId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'card';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly arcana: { readonly column: 'arcana' };
+                readonly id: { readonly column: 'id' };
+                readonly number: { readonly column: 'number' };
+                readonly slug: { readonly column: 'slug' };
+                readonly sortOrder: { readonly column: 'sortOrder' };
+                readonly suit: { readonly column: 'suit' };
+              };
+            };
+          };
+          readonly CardTranslation: {
+            readonly fields: {
+              readonly cardId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly careerMeaning: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly locale: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'sql/varchar@1';
+                  readonly typeParams: { readonly length: 16 };
+                };
+              };
+              readonly loveMeaning: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly reversedMeaning: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly uprightMeaning: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly card: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Card' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['cardId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'card_translation';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly cardId: { readonly column: 'cardId' };
+                readonly careerMeaning: { readonly column: 'careerMeaning' };
+                readonly id: { readonly column: 'id' };
+                readonly locale: { readonly column: 'locale' };
+                readonly loveMeaning: { readonly column: 'loveMeaning' };
+                readonly name: { readonly column: 'name' };
+                readonly reversedMeaning: { readonly column: 'reversedMeaning' };
+                readonly uprightMeaning: { readonly column: 'uprightMeaning' };
+              };
+            };
+          };
           readonly Post: {
             readonly fields: {
               readonly authorId: {
@@ -608,6 +919,36 @@ type ContractBase = Omit<
               };
             };
           };
+        };
+        readonly enum: {
+          readonly Arcana: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Major'; readonly value: 'major' },
+              { readonly name: 'Minor'; readonly value: 'minor' },
+            ];
+          };
+          readonly Suit: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'Wands'; readonly value: 'wands' },
+              { readonly name: 'Cups'; readonly value: 'cups' },
+              { readonly name: 'Swords'; readonly value: 'swords' },
+              { readonly name: 'Pentacles'; readonly value: 'pentacles' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly Arcana: readonly [
+            { readonly name: 'Major'; readonly value: 'major' },
+            { readonly name: 'Minor'; readonly value: 'minor' },
+          ];
+          readonly Suit: readonly [
+            { readonly name: 'Wands'; readonly value: 'wands' },
+            { readonly name: 'Cups'; readonly value: 'cups' },
+            { readonly name: 'Swords'; readonly value: 'swords' },
+            { readonly name: 'Pentacles'; readonly value: 'pentacles' },
+          ];
         };
       };
     };

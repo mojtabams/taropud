@@ -1,0 +1,29 @@
+// use prisma-8
+
+enum Arcana {
+  @@type("pg/text@1")      // stored as readable text in the column
+  Major = "major"          // 22 cards, numbered 0 to 21
+  Minor = "minor"          // 56 cards
+}
+
+enum Suit {
+  @@type("pg/text@1")
+  Wands     = "wands"
+  Cups      = "cups"
+  Swords    = "swords"
+  Pentacles = "pentacles"
+}
+
+// Language-independent facts about a card. Words live in CardTranslation.
+model Card {
+  id        Int     @id @default(autoincrement())
+  slug      String  @unique   // stable key used in URLs and seeds, e.g. "the-fool"
+  number    Int               // the tarot number itself (The Fool = 0)
+  arcana    Arcana
+  suit      Suit?             // empty for the Major Arcana
+  sortOrder Int     @unique   // one global order, 0 to 77
+
+  translations CardTranslation[]
+
+  @@map("card")              // table name "card" instead of the quoted "Card"
+}
