@@ -6,7 +6,7 @@
 
 - [x] Scaffold (Next.js + Prisma 8 RC + PostgreSQL)
 - [x] Public repository, database connection verified
-- [ ] README, roadmap, decisions
+- [x] README, roadmap, decisions
 
 ## Phase 1: Card dictionary (the core)
 

@@ -26,10 +26,15 @@ npm install
 npm run dev
 ```
 
-After changing the data contract (`src/prisma/contract.prisma`), run:
+### Changing the data model
+
+Edit the `.prisma` files in `src/prisma/models/` (every file must start with `// use prisma-8`), then:
 
 ```
 npm run contract:emit
+npm run migration:plan -- --name <short_description>
+npm run migrate -- --advance-ref db
+npm run db:verify
 ```
 
 ## Docs
