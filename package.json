@@ -30,6 +30,7 @@
     "@prisma/orm-postgres": "8.0.0-rc.25",
     "alchemy": "2.0.0-beta.87",
     "next": "16.4.6",
+    "next-intl": "4.16.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "temporal-polyfill": "^1.0.8"
@@ -52,5 +53,10 @@
     "@effect/platform-node-shared": "4.1.4",
     "@effect/vitest": "4.1.4",
     "@vitejs/devtools": "0.7.6"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "@parcel/watcher@2.6.0": true,
+    "@swc/core@1.16.22": true
   }
 }
