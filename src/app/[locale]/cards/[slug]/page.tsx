@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "../../../../i18n/navigation";
@@ -16,7 +17,7 @@ export default async function CardPage({
   if (!card) notFound(); // unknown slug shows the 404 page
 
   const t = await getTranslations("Cards");
-  // Joins a list the way each language writes it: "Aries, Leo and Sagittarius" / "حمل، اسد و قوس"
+  // Joins a list the way each language writes it: "Aries, Leo and Sagittarius"
   const list = new Intl.ListFormat(locale, { type: "conjunction" });
 
   return (
@@ -33,29 +34,40 @@ export default async function CardPage({
         </p>
       )}
 
-      {/* Language-independent facts. The stored keys are translated with messages/*.json */}
-      <dl className="mt-6 grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
-        <dt className="font-semibold">{t("facts.element")}</dt>
-        <dd>{t(`elements.${card.element}`)}</dd>
+      {/* Image next to the language-independent facts (stacked on small screens) */}
+      <div className="mt-6 flex flex-col gap-6 sm:flex-row">
+        <Image
+          src={`/cards/${card.slug}.jpg`}
+          alt={card.name}
+          width={240}
+          height={414}
+          priority
+          className="h-auto w-60 shrink-0 rounded shadow"
+        />
 
-        {card.planet && (
-          <>
-            <dt className="font-semibold">{t("facts.planet")}</dt>
-            <dd>{t(`planets.${card.planet}`)}</dd>
-          </>
-        )}
+        <dl className="grid grid-cols-[max-content_1fr] content-start gap-x-6 gap-y-2">
+          <dt className="font-semibold">{t("facts.element")}</dt>
+          <dd>{t(`elements.${card.element}`)}</dd>
 
-        <dt className="font-semibold">{t("facts.zodiac")}</dt>
-        <dd>
-          {list.format(card.zodiacSigns.map((sign) => t(`zodiac.${sign}`)))}
-        </dd>
+          {card.planet && (
+            <>
+              <dt className="font-semibold">{t("facts.planet")}</dt>
+              <dd>{t(`planets.${card.planet}`)}</dd>
+            </>
+          )}
 
-        <dt className="font-semibold">{t("facts.yesNoUpright")}</dt>
-        <dd>{t(`answers.${card.yesNo}`)}</dd>
+          <dt className="font-semibold">{t("facts.zodiac")}</dt>
+          <dd>
+            {list.format(card.zodiacSigns.map((sign) => t(`zodiac.${sign}`)))}
+          </dd>
 
-        <dt className="font-semibold">{t("facts.yesNoReversed")}</dt>
-        <dd>{t(`answers.${card.yesNoReversed}`)}</dd>
-      </dl>
+          <dt className="font-semibold">{t("facts.yesNoUpright")}</dt>
+          <dd>{t(`answers.${card.yesNo}`)}</dd>
+
+          <dt className="font-semibold">{t("facts.yesNoReversed")}</dt>
+          <dd>{t(`answers.${card.yesNoReversed}`)}</dd>
+        </dl>
+      </div>
 
       <section className="mt-8 grid gap-6 sm:grid-cols-2">
         <div>
