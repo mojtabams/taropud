@@ -5,6 +5,7 @@
   "packageManager": "npm@10.9.3",
   "type": "module",
   "scripts": {
+    "seed:translations": "node --env-file=.env scripts/seed-translations.ts",
     "seed:cards": "node --env-file=.env scripts/seed-cards.ts",
     "build": "next build",
     "composer:deploy": "prisma deploy",

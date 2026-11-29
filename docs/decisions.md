@@ -20,3 +20,4 @@ Short notes: what we chose and why. Add a new entry when a decision changes.
 16. **Commits.** Conventional Commits, one purpose per commit, explicit paths in `git add`. Never commit `.env`.
 17. **Tailwind CSS 4 with logical utilities.** Use `ms-`, `ps-`, `border-s`, `text-start` instead of left/right classes, so one layout works in both left-to-right and right-to-left languages. Versions pinned.
 18. **Orientation is a boolean.** In a reading, each drawn card has `isReversed` (default false). Card content keeps separate upright and reversed texts; the reading only decides which one to show.
+19. **One English source for now.** Tarotoo is the only card dataset. Its texts are keyword-level, so the narrative layer is written by us later. Cross-checking against a second dataset (e.g. Deckaura) is deferred; if both share an origin, agreement would prove nothing anyway.
